@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tobramicina Veterinária</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .mascot {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: block;
+            border: 5px solid #667eea;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            color: #764ba2;
+            font-size: 1.2em;
+            font-weight: 500;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon {
+            font-size: 1.3em;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .warning {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 5px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        .warning h3 {
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .dosage {
+            background: linear-gradient(135deg, #48c6ef 0%, #6f86d6 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 15px;
+            text-align: center;
+            font-size: 1.1em;
+            font-weight: 500;
+            box-shadow: 0 5px 20px rgba(72, 198, 239, 0.3);
+        }
+
+        .formula-box {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 15px;
+            box-shadow: 0 5px 20px rgba(168, 237, 234, 0.3);
+        }
+
+        .formula-box h3 {
+            color: #2c5364;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .formula-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .formula-item h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .formula-item ul {
+            margin: 10px 0;
+        }
+
+        .formula-item li:before {
+            content: "▸";
+            color: #667eea;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+
+            .mascot {
+                width: 150px;
+                height: 150px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.7em;
+            }
+
+            .subtitle {
+                font-size: 1em;
+            }
+
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="https://i.pinimg.com/736x/8b/29/4a/8b294af201006d8482ff3dc16def5bb8.jpg" alt="Mascote" class="mascot">
+            <h1>🐾 Tobramicina Veterinária</h1>
+            <p class="subtitle">Antibiótico de Amplo Espectro para Cães e Gatos</p>
+        </header>
+
+        <div class="card">
+            <h2><span class="icon">🔬</span> O que é Tobramicina?</h2>
+            <p>A <span class="highlight">Tobramicina</span> é um antibiótico bactericida de amplo espectro do grupo dos aminoglicosídios, utilizado no tratamento de infecções por bactérias Gram-negativas em animais. Seu espectro de ação é principalmente contra bacilos Gram-negativos resistentes a outros antibióticos.</p>
+        </div>
+
+        <div class="card">
+            <h2><span class="icon">🎯</span> Indicações</h2>
+            <ul>
+                <li><strong>Infecções por bactérias Gram-negativas</strong></li>
+                <li><strong>Bacilos Gram-negativos resistentes</strong> a outros antibióticos</li>
+                <li><strong>Infecções oculares</strong> (uso tópico oftálmico)</li>
+                <li><strong>Otites externas bacterianas</strong> (uso tópico otológico)</li>
+            </ul>
+            <p style="margin-top: 15px;">Tem espectro semelhante ao da amicacina e da gentamicina, embora seja <span class="highlight">mais ativo que a gentamicina</span> contra bactérias Gram-negativas.</p>
+        </div>
+
+        <div class="card">
+            <h2><span class="icon">⚡</span> Como Funciona?</h2>
+            <p>O mecanismo de ação consiste na <span class="highlight">inibição da síntese proteica bacteriana</span> por meio da ligação à subunidade 30S do ribossomo. Sua ação antibacteriana é <span class="highlight">dependente da concentração</span>, ou seja, doses mais altas resultam em maior efeito bactericida.</p>
+        </div>
+
+        <div class="card">
+            <h2><span class="icon">💊</span> Doses e Posologia</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Espécie</th>
+                        <th>Dose</th>
+                        <th>Intervalo</th>
+                        <th>Via</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Cães</strong></td>
+                        <td>9 a 14 mg/kg</td>
+                        <td>A cada 24 horas</td>
+                        <td>SC, IM ou IV</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gatos</strong></td>
+                        <td>5 a 8 mg/kg</td>
+                        <td>A cada 24 horas</td>
+                        <td>SC, IM ou IV</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="dosage">
+                <strong>📌 Formulações Tópicas:</strong><br>
+                • Soluções Oftálmicas: 0,3% (referência Tobrex®)<br>
+                • Soluções Otológicas: 0,3% (referência Otoguard®)
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><span class="icon">💡</span> Fórmulas Magistrais Otológicas</h2>
+            
+            <div class="formula-box">
+                <h3>🧪 Sugestões de Formulações</h3>
+                
+                <div class="formula-item">
+                    <h4>1. Solução Otológica Composta</h4>
+                    <ul>
+                        <li>Tobramicina 0,3%</li>
+                        <li>Dexametasona 0,1%</li>
+                        <li>Cetoconazol 1%</li>
+                        <li>Lidocaína 1,5%</li>
+                        <li>qsp Veículo Otológico</li>
+                    </ul>
+                    <p><strong>Posologia:</strong> 5 a 15 gotas no ouvido com problema, 2 a 3x ao dia</p>
+                </div>
+
+                <div class="formula-item">
+                    <h4>2. Solução Otológica Antibiótica e Antifúngica</h4>
+                    <ul>
+                        <li>Tobramicina 0,3%</li>
+                        <li>Miconazol 2%</li>
+                        <li>qsp Veículo Otológico</li>
+                    </ul>
+                    <p><strong>Posologia:</strong> 5 a 15 gotas no ouvido com problema, 2 a 3x ao dia</p>
+                </div>
+
+                <div class="formula-item">
+                    <h4>3. Solução Otológica Antibiótica e Anestésica</h4>
+                    <ul>
+                        <li>Tobramicina 0,3%</li>
+                        <li>Benzocaína 2%</li>
+                        <li>qsp Veículo Otológico</li>
+                    </ul>
+                    <p><strong>Posologia:</strong> 5 a 15 gotas no ouvido com problema, 2 a 3x ao dia</p>
+                </div>
+
+                <div class="formula-item">
+                    <h4>4. Solução Otológica Antibiótica e Tris-EDTA</h4>
+                    <ul>
+                        <li>Tobramicina 0,3%</li>
+                        <li>Tris-EDTA 20%</li>
+                        <li>qsp Veículo Otológico</li>
+                    </ul>
+                    <p><strong>Posologia:</strong> 5 a 15 gotas no ouvido com problema, 2 a 3x ao dia</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><span class="icon">⚠️</span> Efeitos Colaterais</h2>
+            
+            <p><strong>Uso Tópico (Oftálmico ou Otológico):</strong></p>
+            <ul>
+                <li>Reação de hipersensibilidade (mais frequente)</li>
+                <li>Irritação local leve</li>
+            </ul>
+
+            <p style="margin-top: 15px;"><strong>Uso Parenteral (SC, IM, IV):</strong></p>
+            <ul>
+                <li><strong>Nefrotoxicidade</strong> - Lesão renal</li>
+                <li><strong>Ototoxicidade</strong> - Dano ao aparelho auditivo</li>
+                <li><strong>Bloqueio neuromuscular</strong></li>
+                <li><strong>Dor e edema</strong> no local da aplicação</li>
+            </ul>
+        </div>
+
+        <div class="warning">
+            <h3>⚠️ Contraindicações</h3>
+            <ul>
+                <li>❌ <strong>Fêmeas gestantes</strong> - Risco de toxicidade fetal</li>
+                <li>❌ <strong>Fêmeas lactentes</strong> - Transferência via leite materno</li>
+                <li>❌ Animais com insuficiência renal pré-existente</li>
+                <li>❌ Hipersensibilidade conhecida aos aminoglicosídios</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2><span class="icon">📋</span> Cuidados Importantes</h2>
+            <ul>
+                <li>Monitorar função renal em tratamentos prolongados</li>
+                <li>Manter hidratação adequada durante o tratamento</li>
+                <li>Evitar uso com outros medicamentos nefrotóxicos</li>
+                <li>Limpar bem a área antes de aplicação tópica</li>
+                <li>Não usar em caso de perfuração timpânica</li>
+                <li>Armazenar em temperatura ambiente (15-25°C)</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2><span class="icon">📚</span> Referências</h2>
+            <ul style="font-size: 0.95em;">
+                <li>PAPICH, M.G. Manual Saunders Terapia Veterinária - Pequenos e Grandes Animais. 3. ed. Rio de Janeiro: Elsevier, 2012.</li>
+                <li>PLUMB, D.C. Veterinary Drug Handbook. 7ª ed. Stockholm: PharmaVet., 2011.</li>
+                <li>ANDRADE, Silvia Franco. Manual de terapêutica veterinária: consulta rápida. 1. ed. Rio de Janeiro: Roca, 2017.</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p><strong>⚕️ USO VETERINÁRIO</strong></p>
+            <p>Este medicamento deve ser usado apenas sob prescrição de médico veterinário.<br>
+            O uso inadequado pode comprometer a saúde do animal e gerar resistência bacteriana.</p>
+            <p style="margin-top: 15px; font-size: 0.9em;">Para dúvidas sobre fórmulas, entre em contato com a Upvet mais próxima.</p>
+        </div>
+    </div>
+</body>
+</html>
